@@ -69,12 +69,14 @@ Getting a host ready to build and drive Android apps.
 
 ### Work
 
-Picking earlier work back up, whatever the stack and wherever the work is tracked.
+Check where a project stands or resume an earlier task, wherever the work is tracked.
 
+- **catchup** (typed): Get a read-only project brief: what needs you, what changed, and what is still open. Defaults to the past 24 hours; ask for another period if needed. Adapted from [pstack’s ketchup](https://github.com/cursor/plugins/tree/d618077ddf2fa8e8f35e0616b18c8692677a4efb/pstack/skills/ketchup) ([MIT notice](skills/catchup/LICENSE)).
 - **pickup** (typed): Rebuild what an earlier session did, then check it against the current state of the task and the code, so nothing carries over stale.
 
 ### Code
 
 The code a kitchen works on, whatever the stack.
 
+- **test-audit**: Check that new or changed tests prove a behavior and that removing a test leaves the behavior covered.
 - **no-comments** (typed): Sweep the code a review hands over for explanatory comments — a module or the whole repo only when you ask. A second pair of eyes reports every delete and keep, the accepted ones go at the root cause, and every claimed constraint ends as a check or as open work.
