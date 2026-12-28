@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pr-watcher check: read one pull request, print what needs action, one event per line.
 # Usage: check.sh <pr-url> [state-dir]
-# Events: merged | closed | expired | conflict | ci-red | new-comment | quiet
+# Events: merged | closed | expired | conflict | ci-red | new-comment | green | quiet
 # Each event prints once per head commit (comments: once per comment). Needs gh and jq.
 set -euo pipefail
 
@@ -58,6 +58,11 @@ if [[ $(jq length <<<"$new") -gt 0 ]]; then
   latest=$(jq -r 'last.at' <<<"$new")
   events+=("|new-comment $(jq -r 'map(.url | select(. != "")) | join(" ")' <<<"$new")")
   jq --arg l "$latest" '.seen = $l' "$state" >"$state.tmp" && mv "$state.tmp" "$state"
+fi
+
+pending=$(jq '[.statusCheckRollup[] | select((.status // "COMPLETED") != "COMPLETED" or .state == "PENDING" or .state == "EXPECTED")] | length' <<<"$pr")
+if (( ${#events[@]} == 0 )) && [[ -z $failed && $pending == 0 && $(jq -r .mergeable <<<"$pr") == MERGEABLE ]] && ! emitted "green@$sha"; then
+  events+=("green@$sha|green")
 fi
 
 if (( ${#events[@]} == 0 )); then echo "quiet"; exit 0; fi
