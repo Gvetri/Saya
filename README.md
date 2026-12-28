@@ -86,4 +86,4 @@ The code a kitchen works on, whatever the stack.
 
 Lauren Tan’s [`/ketchup`](https://github.com/cursor/plugins/tree/d618077ddf2fa8e8f35e0616b18c8692677a4efb/pstack/skills/ketchup) inspired Saya’s `/catchup`. Her skill helps someone return to a conversation; mine helps someone return to a project.
 
-Claude Code’s built-in `/steward` and pstack’s [`babysit`](https://github.com/cursor/plugins/tree/d618077ddf2fa8e8f35e0616b18c8692677a4efb/pstack/skills/poteto-mode/playbooks/babysit.md) playbook inspired `pr-watcher`. From babysit it takes conflicts reported rather than resolved, comment text treated as data, commits only for failures the diff caused, and a ready signal. It puts the watching in a plain script, so any agent or scheduler can run it.
+pstack’s [`babysit`](https://github.com/cursor/plugins/tree/d618077ddf2fa8e8f35e0616b18c8692677a4efb/pstack/skills/poteto-mode/playbooks/babysit.md) playbook inspired `pr-watcher`. From babysit it takes conflicts reported rather than resolved, comment text treated as data, commits only for failures the diff caused, and a ready signal. It puts the watching in a plain script, so any agent or scheduler can run it.
