@@ -33,6 +33,7 @@ skills/    what an agent should know    (instructions)
   copy of the logic and the racks exists, and only while a run is in flight — the end state on a
   host is the installed skills and no repo. Bundling a second copy inside the skill would drift;
   keeping a clone around would just be a second copy waiting to.
+- **pr-watcher carries its script.** Unlike unpack, `check.sh` runs on every scheduler tick, so a clone per run would be waste. The script lives only in the skill folder: still one copy.
 - **Order matters.** In a rack, `sdkman` → `temurin-21` → `android-cli` → `maestro`: the SDK
   installer needs a JDK on PATH.
 - **Android CLI, not `sdkmanager`.** cmdline-tools 23.0 ships a new `android` binary and marks

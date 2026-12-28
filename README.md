@@ -80,7 +80,10 @@ The code a kitchen works on, whatever the stack.
 
 - **test-audit**: Check that new or changed tests prove a behavior and that removing a test leaves the behavior covered.
 - **no-comments** (typed): Sweep the code a review hands over for explanatory comments — a module or the whole repo only when you ask. A second pair of eyes reports every delete and keep, the accepted ones go at the root cause, and every claimed constraint ends as a check or as open work.
+- **pr-watcher**: Keep an open pull request mergeable until it is merged or closed: fix conflicts, red CI and review comments on its branch. Replies, ready-for-review and merge stay with the author. `check.sh` reads the PR, so a scheduler can drive any agent.
 
 ## Credits and inspiration
 
 Lauren Tan’s [`/ketchup`](https://github.com/cursor/plugins/tree/d618077ddf2fa8e8f35e0616b18c8692677a4efb/pstack/skills/ketchup) inspired Saya’s `/catchup`. Her skill helps someone return to a conversation; mine helps someone return to a project.
+
+Claude Code’s built-in `/steward` inspired `pr-watcher`. It runs inside a Claude Code session; `pr-watcher` puts the watching in a plain script, so any agent or scheduler can run it.
