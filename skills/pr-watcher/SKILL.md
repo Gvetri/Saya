@@ -1,6 +1,6 @@
 ---
 name: pr-watcher
-description: Keep an open pull request mergeable until it is merged or closed: fix red CI and review comments on its branch, report conflicts. Use when asked to watch a PR, or when started with pr-watcher events.
+description: "Keep an open pull request mergeable until it is merged or closed: fix red CI and review comments on its branch, report conflicts. Use when asked to watch a PR, or when started with pr-watcher events."
 ---
 
 # pr-watcher
