@@ -23,12 +23,14 @@ the per-agent device it makes for a feature, then wipes that one after the PR me
    export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
    export ANDROID_AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
    export MAESTRO_CLI_NO_ANALYTICS=1
+   case "$(uname -m)" in arm64|aarch64) export ABI=arm64-v8a ;; *) export ABI=x86_64 ;; esac
    export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$HOME/.maestro/bin:$PATH"
-   java -version && maestro --version && android info
+   java -version && maestro --version && android info && echo "$ABI"
    ```
 
    `android info` naming the SDK path is the check that passes. Anything missing means the rack is not
-   unpacked yet — `skills/unpack`, rack `android`. Two of those exports are the non-obvious ones:
+   unpacked yet — `skills/unpack`, rack `android`. Three of those exports are the non-obvious ones:
+   `ABI` is the host CPU's own, because the emulator accelerates only an image that matches it;
    `ANDROID_AVD_HOME` puts both Android tools on one AVD home (step 3 says why), and
    `MAESTRO_CLI_NO_ANALYTICS` keeps Maestro from reporting the run anywhere.
 
@@ -42,19 +44,19 @@ the per-agent device it makes for a feature, then wipes that one after the PR me
 
    `list-devices` names the levels this CLI can create; `android sdk list --all` names the images this
    SDK can install. The level is the only knob: the tag stays `google_apis` (never
-   `google_apis_playstore` — Google APIs is what Maestro Cloud reproduces locally) and the ABI stays
-   `x86_64` (this host's CPU). Then install it — the image is ~1.6 GB, and installing one that is
+   `google_apis_playstore` — Google APIs is what Maestro Cloud reproduces locally) and the ABI is
+   step 1's `$ABI`. Then install it — the image is ~1.6 GB, and installing one that is
    already there is a no-op:
 
    ```sh
-   android sdk install emulator system-images/android-34/google_apis/x86_64
+   android sdk install emulator "system-images/android-34/google_apis/$ABI"
    ```
 
    `android sdk install` prints nothing when the packages are present, so `android sdk list` — which
    prints what is installed — is how a silent run is told apart from a real install.
 
    One image, two syntaxes: the `android` CLI takes slash paths, while `avdmanager` and `--device-os`
-   take the `;`-separated form (`system-images;android-34;google_apis;x86_64`).
+   take the `;`-separated form (`system-images;android-34;google_apis;$ABI`).
 
    The emulator and the image are installed here, on demand, rather than by the rack: an unpack should
    stay lean, and a kitchen that never drives a UI should not pay 1.6 GB for one. The AVD it creates
@@ -67,7 +69,7 @@ the per-agent device it makes for a feature, then wipes that one after the PR me
    mkdir -p "$ANDROID_AVD_HOME"
    avdmanager list avd | grep -q "Name: $device" || echo no | avdmanager create avd \
        --name "$device" \
-       --package "system-images;android-34;google_apis;x86_64" \
+       --package "system-images;android-34;google_apis;$ABI" \
        --device pixel_6
    emulator -list-avds | grep -qx "$device"
    "$ANDROID_HOME/emulator/emulator" -avd "$device" \
